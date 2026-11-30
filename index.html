@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A0A0F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RHPlay Catálogo — Streaming Local</title>
+
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #14141f;
+      --card: #1b1b2a;
+      --accent: #e50914;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    input, select {
+      background-color: #1c1c2b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Layout & utility classes */
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-3\.5 { gap: 14px; }
+    .gap-4 { gap: 16px; }
+
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+
+    .p-2 { padding: 8px; }
+    .p-2\.5 { padding: 10px; }
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .p-5 { padding: 20px; }
+    .p-8 { padding: 32px; }
+    .p-10 { padding: 40px; }
+
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .px-5 { padding-left: 20px; padding-right: 20px; }
+
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .py-3 { padding-top: 12px; padding-bottom: 12px; }
+
+    .pl-10 { padding-left: 40px; }
+    .pr-4 { padding-right: 16px; }
+    .pt-2 { padding-top: 8px; }
+    .pt-2\.5 { padding-top: 10px; }
+    .pt-3 { padding-top: 12px; }
+    .pt-28 { padding-top: 136px; }
+    .pb-0\.5 { padding-bottom: 2px; }
+    .pb-1 { padding-bottom: 4px; }
+    .pb-2 { padding-bottom: 8px; }
+    .pb-2\.5 { padding-bottom: 10px; }
+
+    .mt-0\.5 { margin-top: 2px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-1\.5 { margin-top: 6px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-5 { margin-top: 20px; }
+
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-2\.5 { margin-bottom: 10px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-5 { margin-bottom: 20px; }
+    .mb-6 { margin-bottom: 24px; }
+    .mb-7 { margin-bottom: 28px; }
+    .mb-8 { margin-bottom: 32px; }
+    .ml-0\.5 { margin-left: 2px; }
+    .-mt-32 { margin-top: -128px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .inset-x-0 { left: 0; right: 0; }
+    .top-0 { top: 0; }
+    .top-2 { top: 8px; }
+    .top-3 { top: 12px; }
+    .top-4 { top: 16px; }
+    .top-24 { top: 96px; }
+    .bottom-0 { bottom: 0; }
+    .bottom-2 { bottom: 8px; }
+    .bottom-4 { bottom: 16px; }
+    .left-2 { left: 8px; }
+    .left-3 { left: 12px; }
+    .left-3\.5 { left: 14px; }
+    .left-4 { left: 16px; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .-translate-y-2 { transform: translateY(-8px); }
+    .translate-y-0 { transform: translateY(0); }
+    .right-2 { right: 8px; }
+    .right-4 { right: 16px; }
+    .-top-1\.5 { top: -6px; }
+    .-right-2\.5 { right: -10px; }
+    .z-10 { z-index: 10; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    .w-2 { width: 8px; }
+    .h-2 { height: 8px; }
+    .w-3\.5 { width: 14px; }
+    .h-3\.5 { height: 14px; }
+    .w-4 { width: 16px; }
+    .h-4 { height: 16px; }
+    .w-5 { width: 20px; }
+    .h-5 { height: 20px; }
+    .w-7 { width: 28px; }
+    .h-7 { height: 28px; }
+    .w-8 { width: 32px; }
+    .h-8 { height: 32px; }
+    .w-9 { width: 36px; }
+    .h-9 { height: 36px; }
+    .w-10 { width: 40px; }
+    .h-10 { height: 40px; }
+    .w-14 { width: 56px; }
+    .h-14 { height: 56px; }
+    .h-16 { height: 64px; }
+    .h-56 { height: 224px; }
+    .h-64 { height: 256px; }
+    .w-28 { width: 112px; }
+    .w-36 { width: 144px; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[16px\] { min-width: 16px; }
+    .max-w-md { max-width: 448px; }
+    .max-w-xl { max-width: 576px; }
+    .max-w-2xl { max-width: 672px; }
+    .max-w-5xl { max-width: 1024px; }
+    .max-w-xs { max-width: 320px; }
+    .max-w-\[165px\] { max-width: 175px; }
+    .max-w-full { max-width: 100%; }
+
+    .rounded-md { border-radius: 6px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-3xl { border-radius: 24px; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-t-3xl { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+    .border { border: 1px solid var(--border); }
+    .border-2 { border: 2px solid rgba(255, 255, 255, 0.16); }
+    .border-dashed { border-style: dashed; }
+    .border-t { border-top: 1px solid var(--border); }
+    .border-b { border-bottom: 1px solid var(--border); }
+    .border-white\/5 { border-color: rgba(255, 255, 255, 0.05); }
+    .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+    .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+    .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.35); }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.45); }
+    .border-red-500\/30 { border-color: rgba(239, 68, 68, 0.35); }
+    .border-red-500\/50 { border-color: rgba(239, 68, 68, 0.5); }
+    .border-blue-500\/30 { border-color: rgba(59, 130, 246, 0.35); }
+
+    .glass-header {
+      background: rgba(12, 12, 19, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .glass-nav {
+      background: rgba(17, 17, 27, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .bg-\[\#14141F\] { background-color: #14141f; }
+    .bg-\[\#1C1C2B\] { background-color: #1c1c2b; }
+    .bg-\[\#E50914\] { background-color: #e50914; }
+    .bg-slate-900, .bg-slate-950 { background-color: #0b0d14; }
+    .bg-black\/40 { background-color: rgba(0, 0, 0, 0.45); }
+    .bg-black\/60, .bg-black\/65, .bg-black\/75, .bg-black\/85 { background-color: rgba(0, 0, 0, 0.8); }
+    .bg-white\/5 { background-color: rgba(255, 255, 255, 0.06); }
+    .bg-white\/10 { background-color: rgba(255, 255, 255, 0.11); }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.16); }
+    .bg-emerald-600 { background-color: #059669; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-red-500 { background-color: #ef4444; }
+    .bg-blue-500\/10 { background-color: rgba(59, 130, 246, 0.14); }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+    .bg-red-600\/20 { background-color: rgba(229, 9, 20, 0.22); }
+    .bg-gradient-to-br.from-\[\#E50914\].to-rose-900 {
+      background: linear-gradient(135deg, #e50914 0%, #881337 100%);
+    }
+    .bg-gradient-to-br.from-\[\#1C1C2B\].to-\[\#14141F\] {
+      background: linear-gradient(135deg, #1c1c2b 0%, #14141f 100%);
+    }
+    .bg-gradient-to-r.from-amber-500\/15.via-red-500\/10.to-transparent {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, rgba(239, 68, 68, 0.1) 55%, transparent 100%);
+    }
+    .bg-gradient-to-t.from-\[\#0A0A0F\] {
+      background: linear-gradient(to top, #0a0a0f, rgba(10, 10, 15, 0.45), transparent);
+    }
+
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-950 { color: #090b10; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-red-300 { color: #fca5a5; }
+    .text-red-400 { color: #f87171; }
+    .text-emerald-400 { color: #34d399; }
+    .text-blue-300 { color: #93c5fd; }
+
+    .text-xs { font-size: 12px; line-height: 16px; }
+    .text-sm { font-size: 14px; line-height: 20px; }
+    .text-base { font-size: 16px; line-height: 24px; }
+    .text-lg { font-size: 18px; line-height: 26px; }
+    .text-xl { font-size: 20px; line-height: 28px; }
+    .text-2xl { font-size: 24px; line-height: 30px; }
+    .text-3xl { font-size: 30px; line-height: 36px; }
+    .text-\[10px\] { font-size: 10px; line-height: 13px; }
+    .text-\[11px\] { font-size: 11px; line-height: 15px; }
+
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-tighter { letter-spacing: -0.04em; }
+    .leading-tight { line-height: 1.2; }
+    .leading-snug { line-height: 1.35; }
+    .leading-relaxed { line-height: 1.55; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .category-folder-btn {
+      background: linear-gradient(145deg, #1b1b2b 0%, #13131e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .category-folder-btn:active {
+      transform: scale(0.97);
+      border-color: rgba(229, 9, 20, 0.55);
+    }
+    .category-folder-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(229, 9, 20, 0.16);
+      color: #f87171;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .category-folder-icon.empty {
+      background: rgba(255, 255, 255, 0.05);
+      color: #64748b;
+    }
+    .category-count-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+    .category-count-pill.empty {
+      background: rgba(255, 255, 255, 0.05);
+      color: #64748b;
+    }
+
+    .poster-aspect { aspect-ratio: 2 / 3; }
+    .object-cover { object-fit: cover; }
+    .object-center { object-position: center; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .pointer-events-none { pointer-events: none; }
+    .opacity-0 { opacity: 0; }
+    .opacity-100 { opacity: 1; }
+    .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+    .card-press { transition: transform 0.16s ease; }
+    .card-press:active { transform: scale(0.97); }
+    .transition { transition: all 0.16s ease; }
+
+    @media (min-width: 640px) {
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:h-64 { height: 256px; }
+      .sm\:h-80 { height: 320px; }
+      .sm\:w-36 { width: 144px; }
+      .sm\:w-44 { width: 176px; }
+      .sm\:text-xl { font-size: 20px; line-height: 28px; }
+      .sm\:text-2xl { font-size: 24px; line-height: 30px; }
+      .sm\:text-3xl { font-size: 30px; line-height: 36px; }
+      .sm\:text-sm { font-size: 14px; line-height: 20px; }
+      .sm\:p-4 { padding: 16px; }
+      .sm\:rounded-3xl { border-radius: 24px; }
+      .sm\:border { border: 1px solid rgba(255, 255, 255, 0.15); }
+      .sm\:items-center { align-items: center; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
+  </style>
+
+  <!-- LECTOR PURO DE ARCHIVOS .ZIP (STORE + DEFLATE), SQLITE3 Y PDF (100% OFFLINE) -->
+  <script>
+    function buildHuffman(lengths) {
+      let maxBits = 0;
+      for (let i = 0; i < lengths.length; i++) {
+        if (lengths[i] > maxBits) maxBits = lengths[i];
+      }
+      if (maxBits === 0) return { table: new Map(), maxBits: 0 };
+      const blCount = new Int32Array(maxBits + 1);
+      for (let i = 0; i < lengths.length; i++) {
+        if (lengths[i] > 0) blCount[lengths[i]]++;
+      }
+      let code = 0;
+      const nextCode = new Int32Array(maxBits + 1);
+      for (let bits = 1; bits <= maxBits; bits++) {
+        code = (code + blCount[bits - 1]) << 1;
+        nextCode[bits] = code;
+      }
+      const table = new Map();
+      for (let i = 0; i < lengths.length; i++) {
+        const len = lengths[i];
+        if (len > 0) {
+          const c = nextCode[len]++;
+          table.set((len << 16) | c, i);
+        }
+      }
+      return { table, maxBits };
+    }
+
+    function pureJsInflate(data) {
+      const out = [];
+      let bitBuf = 0, bitCnt = 0, pos = 0;
+      function readBits(n) {
+        while (bitCnt < n) {
+          bitBuf |= (data[pos++] || 0) << bitCnt;
+          bitCnt += 8;
+        }
+        const v = bitBuf & ((1 << n) - 1);
+        bitBuf >>>= n;
+        bitCnt -= n;
+        return v;
+      }
+      function alignByte() { bitBuf = 0; bitCnt = 0; }
+
+      const FIXED_LIT = (() => {
+        const lens = new Uint8Array(288);
+        for (let i = 0; i <= 143; i++) lens[i] = 8;
+        for (let i = 144; i <= 255; i++) lens[i] = 9;
+        for (let i = 256; i <= 279; i++) lens[i] = 7;
+        for (let i = 280; i <= 287; i++) lens[i] = 8;
+        return buildHuffman(lens);
+      })();
+
+      const FIXED_DIST = (() => {
+        const lens = new Uint8Array(32).fill(5);
+        return buildHuffman(lens);
+      })();
+
+      const LEN_BASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+      const LEN_EXT  = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+      const DIST_BASE= [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+      const DIST_EXT = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+      const CL_ORDER = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+
+      function decodeSym(huff) {
+        let code = 0;
+        for (let len = 1; len <= huff.maxBits; len++) {
+          code = (code << 1) | readBits(1);
+          const sym = huff.table.get((len << 16) | code);
+          if (sym !== undefined) return sym;
+        }
+        throw new Error("Código Huffman inválido");
+      }
+
+      let bfinal = 0;
+      while (!bfinal) {
+        bfinal = readBits(1);
+        const btype = readBits(2);
+        if (btype === 0) {
+          alignByte();
+          const len = (data[pos] | (data[pos + 1] << 8));
+          pos += 4;
+          for (let i = 0; i < len; i++) out.push(data[pos++]);
+        } else if (btype === 1 || btype === 2) {
+          let litHuff = FIXED_LIT, distHuff = FIXED_DIST;
+          if (btype === 2) {
+            const hlit = readBits(5) + 257;
+            const hdist = readBits(5) + 1;
+            const hclen = readBits(4) + 4;
+            const clLens = new Uint8Array(19);
+            for (let i = 0; i < hclen; i++) clLens[CL_ORDER[i]] = readBits(3);
+            const clHuff = buildHuffman(clLens);
+            const allLens = [];
+            while (allLens.length < hlit + hdist) {
+              const sym = decodeSym(clHuff);
+              if (sym < 16) allLens.push(sym);
+              else if (sym === 16) {
+                const rep = readBits(2) + 3;
+                const prev = allLens[allLens.length - 1] || 0;
+                for (let r = 0; r < rep; r++) allLens.push(prev);
+              } else if (sym === 17) {
+                const rep = readBits(3) + 3;
+                for (let r = 0; r < rep; r++) allLens.push(0);
+              } else if (sym === 18) {
+                const rep = readBits(7) + 11;
+                for (let r = 0; r < rep; r++) allLens.push(0);
+              }
+            }
+            litHuff = buildHuffman(new Uint8Array(allLens.slice(0, hlit)));
+            distHuff = buildHuffman(new Uint8Array(allLens.slice(hlit)));
+          }
+          while (true) {
+            const sym = decodeSym(litHuff);
+            if (sym < 256) {
+              out.push(sym);
+            } else if (sym === 256) {
+              break;
+            } else {
+              const lIdx = sym - 257;
+              const length = LEN_BASE[lIdx] + readBits(LEN_EXT[lIdx]);
+              const dIdx = decodeSym(distHuff);
+              const dist = DIST_BASE[dIdx] + readBits(DIST_EXT[dIdx]);
+              for (let k = 0; k < length; k++) {
+                out.push(out[out.length - dist]);
+              }
+            }
+          }
+        } else {
+          throw new Error("Bloque ZIP no soportado");
+        }
+      }
+      return new Uint8Array(out);
+    }
+
+    async function inflateRawDeflate(uint8Array) {
+      if (typeof DecompressionStream !== "undefined") {
+        try {
+          const ds = new DecompressionStream("deflate-raw");
+          const writer = ds.writable.getWriter();
+          writer.write(uint8Array);
+          writer.close();
+          const resp = new Response(ds.readable);
+          const buf = await resp.arrayBuffer();
+          return new Uint8Array(buf);
+        } catch (e) {
+          // Fallback a inflador JS puro
+        }
+      }
+      return pureJsInflate(uint8Array);
+    }
+
+    async function extractZipEntries(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+
+      let eocdOffset = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocdOffset = i;
+          break;
+        }
+      }
+      if (eocdOffset === -1) throw new Error("Archivo ZIP no válido o corrupto.");
+
+      const totalEntries = view.getUint16(eocdOffset + 10, true);
+      let cdOffset = view.getUint32(eocdOffset + 16, true);
+      const decoder = new TextDecoder("utf-8");
+      const files = [];
+
+      for (let i = 0; i < totalEntries; i++) {
+        if (view.getUint32(cdOffset, true) !== 0x02014b50) break;
+        const method = view.getUint16(cdOffset + 10, true);
+        const compSize = view.getUint32(cdOffset + 20, true);
+        const nameLen = view.getUint16(cdOffset + 28, true);
+        const extraLen = view.getUint16(cdOffset + 30, true);
+        const commentLen = view.getUint16(cdOffset + 32, true);
+        const localHeaderOffset = view.getUint32(cdOffset + 42, true);
+        const name = decoder.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
+
+        const lNameLen = view.getUint16(localHeaderOffset + 26, true);
+        const lExtraLen = view.getUint16(localHeaderOffset + 28, true);
+        const dataStart = localHeaderOffset + 30 + lNameLen + lExtraLen;
+        const compBytes = bytes.subarray(dataStart, dataStart + compSize);
+
+        const isDir = name.endsWith("/");
+        let rawData = new Uint8Array(0);
+        if (!isDir) {
+          if (method === 0) {
+            rawData = new Uint8Array(compBytes);
+          } else if (method === 8) {
+            rawData = await inflateRawDeflate(compBytes);
+          }
+        }
+
+        files.push({ name, isDir, data: rawData });
+        cdOffset += 46 + nameLen + extraLen + commentLen;
+      }
+      return files;
+    }
+
+    class PureSqliteReader {
+      constructor(uint8Array) {
+        this.bytes = uint8Array;
+        this.view = new DataView(uint8Array.buffer, uint8Array.byteOffset, uint8Array.byteLength);
+        const headerStr = new TextDecoder("ascii").decode(uint8Array.subarray(0, 16));
+        if (!headerStr.startsWith("SQLite format 3")) {
+          throw new Error("El archivo no es una base de datos SQLite 3 válida.");
+        }
+        let pageSize = this.view.getUint16(16, false);
+        if (pageSize === 1) pageSize = 65536;
+        this.pageSize = pageSize;
+      }
+
+      readVarint(offset) {
+        let val = 0;
+        let bytesRead = 0;
+        for (let i = 0; i < 8; i++) {
+          const b = this.bytes[offset + i];
+          bytesRead++;
+          val = val * 128 + (b & 0x7f);
+          if ((b & 0x80) === 0) return { value: val, length: bytesRead };
+        }
+        const b = this.bytes[offset + 8];
+        bytesRead++;
+        val = val * 256 + b;
+        return { value: val, length: bytesRead };
+      }
+
+      parseRecord(buf, start, end) {
+        const hdr = this.readVarint(start);
+        const hdrEnd = start + hdr.value;
+        let ptr = start + hdr.length;
+        const serialTypes = [];
+        while (ptr < hdrEnd && ptr < end) {
+          const st = this.readVarint(ptr);
+          serialTypes.push(st.value);
+          ptr += st.length;
+        }
+        let dataPtr = hdrEnd;
+        const textDec = new TextDecoder("utf-8");
+        const values = [];
+        for (const st of serialTypes) {
+          if (st === 0) {
+            values.push(null);
+          } else if (st === 1) {
+            values.push(this.view.getInt8(dataPtr)); dataPtr += 1;
+          } else if (st === 2) {
+            values.push(this.view.getInt16(dataPtr, false)); dataPtr += 2;
+          } else if (st === 3) {
+            let v = (this.bytes[dataPtr] << 16) | (this.bytes[dataPtr + 1] << 8) | this.bytes[dataPtr + 2];
+            if (v & 0x800000) v |= ~0xffffff;
+            values.push(v); dataPtr += 3;
+          } else if (st === 4) {
+            values.push(this.view.getInt32(dataPtr, false)); dataPtr += 4;
+          } else if (st === 5 || st === 6) {
+            const hi = this.view.getInt32(dataPtr, false);
+            const lo = this.view.getUint32(dataPtr + 4, false);
+            values.push(hi * 4294967296 + lo); dataPtr += 8;
+          } else if (st === 7) {
+            values.push(this.view.getFloat64(dataPtr, false)); dataPtr += 8;
+          } else if (st === 8) {
+            values.push(0);
+          } else if (st === 9) {
+            values.push(1);
+          } else if (st >= 12 && st % 2 === 0) {
+            const len = (st - 12) / 2;
+            values.push(this.bytes.slice(dataPtr, dataPtr + len));
+            dataPtr += len;
+          } else if (st >= 13 && st % 2 === 1) {
+            const len = (st - 13) / 2;
+            values.push(textDec.decode(this.bytes.subarray(dataPtr, dataPtr + len)));
+            dataPtr += len;
+          }
+        }
+        return values;
+      }
+
+      readTableBTree(rootPage, columnNames, results = []) {
+        if (!rootPage || rootPage < 1) return results;
+        const pageStart = (rootPage - 1) * this.pageSize;
+        const hdrOffset = rootPage === 1 ? 100 : 0;
+        const p = pageStart + hdrOffset;
+        const pageType = this.bytes[p];
+        const cellCount = this.view.getUint16(p + 3, false);
+        const isInteriorTable = pageType === 5;
+        const isLeafTable = pageType === 13;
+        if (!isInteriorTable && !isLeafTable) return results;
+
+        const ptrArrayStart = isInteriorTable ? p + 12 : p + 8;
+        if (isInteriorTable) {
+          const rightChild = this.view.getUint32(p + 8, false);
+          for (let i = 0; i < cellCount; i++) {
+            const cellPtr = pageStart + this.view.getUint16(ptrArrayStart + i * 2, false);
+            const leftChild = this.view.getUint32(cellPtr, false);
+            this.readTableBTree(leftChild, columnNames, results);
+          }
+          this.readTableBTree(rightChild, columnNames, results);
+        } else {
+          for (let i = 0; i < cellCount; i++) {
+            const cellPtr = pageStart + this.view.getUint16(ptrArrayStart + i * 2, false);
+            const payloadLen = this.readVarint(cellPtr);
+            const rowId = this.readVarint(cellPtr + payloadLen.length);
+            const recStart = cellPtr + payloadLen.length + rowId.length;
+            const vals = this.parseRecord(this.bytes, recStart, Math.min(this.bytes.length, recStart + payloadLen.value + 64));
+            const rowObj = {};
+            columnNames.forEach((col, idx) => {
+              rowObj[col] = vals[idx] !== undefined ? vals[idx] : null;
+            });
+            if (rowObj.id === undefined || rowObj.id === null) rowObj.id = rowId.value;
+            results.push(rowObj);
+          }
+        }
+        return results;
+      }
+
+      parseSqlColumns(sqlText) {
+        const match = sqlText && sqlText.match(/\(([\s\S]*)\)/);
+        if (!match) return [];
+        const body = match[1];
+        const parts = [];
+        let depth = 0, cur = "";
+        for (let i = 0; i < body.length; i++) {
+          const ch = body[i];
+          if (ch === "(") depth++;
+          else if (ch === ")") depth--;
+          if (ch === "," && depth === 0) {
+            parts.push(cur.trim());
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        if (cur.trim()) parts.push(cur.trim());
+        const cols = [];
+        for (const part of parts) {
+          const upper = part.toUpperCase();
+          if (upper.startsWith("PRIMARY KEY") || upper.startsWith("FOREIGN KEY") || upper.startsWith("UNIQUE") || upper.startsWith("CHECK") || upper.startsWith("CONSTRAINT")) {
+            continue;
+          }
+          const colMatch = part.match(/^["`\[]?([a-zA-Z0-9_]+)["`\]]?\s+/);
+          if (colMatch) cols.push(colMatch[1]);
+        }
+        return cols;
+      }
+
+      getAllTables() {
+        const schemaRows = this.readTableBTree(1, ["type", "name", "tbl_name", "rootpage", "sql"]);
+        const tables = {};
+        for (const r of schemaRows) {
+          if (r.type === "table" && r.name && !r.name.startsWith("sqlite_")) {
+            const cols = this.parseSqlColumns(r.sql || "");
+            tables[r.name] = this.readTableBTree(Number(r.rootpage), cols);
+          }
+        }
+        return tables;
+      }
+    }
+
+    async function decodePosterForPdf(video) {
+      const canvas = document.createElement("canvas");
+      const targetW = 180;
+      const targetH = 270;
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+
+      let img = await loadImageElement(resolvePosterSrc(video));
+      if (!img) {
+        img = await loadImageElement(createFallbackPosterSVG(video.title, video.year, video.category));
+      }
+
+      if (img) {
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+      } else {
+        ctx.fillStyle = "#1c1c2b";
+        ctx.fillRect(0, 0, targetW, targetH);
+      }
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+      const base64 = dataUrl.split(",")[1] || "";
+      const binStr = atob(base64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        bytes[i] = binStr.charCodeAt(i);
+      }
+      return { width: targetW, height: targetH, bytes };
+    }
+
+    async function generateSimplePDFBlob(selectedVideos) {
+      function pdfEscape(str) {
+        return String(str || "")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\x20-\x7E]/g, " ")
+          .replace(/\\/g, "\\\\")
+          .replace(/\(/g, "\\(")
+          .replace(/\)/g, "\\)");
+      }
+      function wrapText(text, maxChars) {
+        const words = String(text || "").split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = "";
+        for (const w of words) {
+          if ((line + " " + w).trim().length > maxChars) {
+            if (line) lines.push(line.trim());
+            line = w;
+          } else {
+            line = (line + " " + w).trim();
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      const objects = [
+        { id: 1, type: "text", body: "<< /Type /Catalog /Pages 2 0 R >>" },
+        { id: 3, type: "text", body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>" },
+        { id: 4, type: "text", body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>" }
+      ];
+      let nextId = 5;
+
+      const decodedPosters = [];
+      for (let i = 0; i < selectedVideos.length; i++) {
+        const poster = await decodePosterForPdf(selectedVideos[i]);
+        const imgObjId = nextId++;
+        const xObjName = `Im${i + 1}`;
+        objects.push({
+          id: imgObjId,
+          type: "binary",
+          dict: `<< /Type /XObject /Subtype /Image /Width ${poster.width} /Height ${poster.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${poster.bytes.length} >>`,
+          data: poster.bytes
+        });
+        decodedPosters.push({ imgObjId, xObjName });
+      }
+
+      const pages = [];
+      let stream = [
+        "0.04 0.04 0.06 rg",
+        "0 0 595 842 re f",
+        "0.90 0.04 0.08 rg",
+        "36 785 68 24 re f",
+        "1 1 1 rg",
+        "BT /F2 11 Tf 45 793 Td (RHPLAY) Tj ET",
+        "BT /F2 15 Tf 114 792 Td (MI COLECCION - CATALOGO SELECCIONADO) Tj ET",
+        "0.58 0.64 0.72 rg",
+        `BT /F1 9 Tf 36 768 Td (${pdfEscape("Total de titulos: " + selectedVideos.length + " | Generado desde RHPlay Catalogo")}) Tj ET`
+      ];
+      let pageXObjects = new Map();
+      let y = 746;
+
+      for (let idx = 0; idx < selectedVideos.length; idx++) {
+        const v = selectedVideos[idx];
+        const pInfo = decodedPosters[idx];
+
+        const titleLines = wrapText(`${v.title} ${v.year ? "(" + v.year + ")" : ""}`, 46).slice(0, 2);
+        const metaLine = `${v.kind || "Pelicula"} | Cat: ${v.category || "General"} | Pais: ${v.country || "N/D"}`;
+        const metaLines = wrapText(metaLine, 58).slice(0, 2);
+        const castLines = wrapText("Reparto: " + (v.cast || "No especificado"), 58).slice(0, 2);
+        const genLines = wrapText("Generos: " + (v.genres || "-") + " | Estudio: " + (v.company || "-"), 58).slice(0, 2);
+        const synLines = wrapText("Sinopsis: " + (v.synopsis || "Sin sinopsis."), 62).slice(0, 5);
+
+        const textNeededH =
+          (titleLines.length * 14) +
+          (metaLines.length * 12) +
+          (castLines.length * 11) +
+          (genLines.length * 11) +
+          (synLines.length * 11) +
+          26;
+        const posterH = 126;
+        const posterW = 84;
+        const cardH = Math.max(150, textNeededH);
+
+        if (y - cardH < 36) {
+          pages.push({ stream: stream.join("\n"), xobjects: new Map(pageXObjects) });
+          stream = ["0.04 0.04 0.06 rg", "0 0 595 842 re f"];
+          pageXObjects = new Map();
+          y = 790;
+        }
+
+        const boxY = y - cardH;
+        const boxX = 36;
+        const boxW = 523;
+
+        // Fondo y borde del recuadro
+        stream.push("0.09 0.09 0.14 rg", `${boxX} ${boxY} ${boxW} ${cardH} re f`);
+        stream.push("0.24 0.25 0.36 RG", "1 w", `${boxX} ${boxY} ${boxW} ${cardH} re S`);
+
+        // Carátula embebida dentro del recuadro
+        const imgX = boxX + 10;
+        const imgY = boxY + cardH - posterH - 12;
+        stream.push("q", `${posterW} 0 0 ${posterH} ${imgX} ${imgY} cm`, `/${pInfo.xObjName} Do`, "Q");
+        stream.push("0.45 0.45 0.55 RG", "0.8 w", `${imgX} ${imgY} ${posterW} ${posterH} re S`);
+        pageXObjects.set(pInfo.xObjName, pInfo.imgObjId);
+
+        // Área de texto estrictamente acotada dentro del ancho del recuadro
+        const tx = imgX + posterW + 14;
+        const maxTextX = boxX + boxW - 12;
+        let ty = boxY + cardH - 18;
+
+        stream.push("1 1 1 rg");
+        for (const l of titleLines) {
+          stream.push(`BT /F2 11.5 Tf ${tx} ${ty} Td (${pdfEscape(l)}) Tj ET`);
+          ty -= 14;
+        }
+
+        stream.push("0.96 0.62 0.04 rg");
+        for (const ml of metaLines) {
+          if (ty < boxY + 10) break;
+          stream.push(`BT /F1 8.5 Tf ${tx} ${ty} Td (${pdfEscape(ml)}) Tj ET`);
+          ty -= 12;
+        }
+
+        stream.push("0.82 0.86 0.92 rg");
+        for (const cl of castLines) {
+          if (ty < boxY + 10) break;
+          stream.push(`BT /F1 8.5 Tf ${tx} ${ty} Td (${pdfEscape(cl)}) Tj ET`);
+          ty -= 11;
+        }
+
+        stream.push("0.75 0.80 0.88 rg");
+        for (const gl of genLines) {
+          if (ty < boxY + 10) break;
+          stream.push(`BT /F1 8.5 Tf ${tx} ${ty} Td (${pdfEscape(gl)}) Tj ET`);
+          ty -= 11;
+        }
+
+        stream.push("0.95 0.96 0.98 rg");
+        for (const sl of synLines) {
+          if (ty < boxY + 10) break;
+          stream.push(`BT /F1 8.5 Tf ${tx} ${ty} Td (${pdfEscape(sl)}) Tj ET`);
+          ty -= 11;
+        }
+
+        // Máscara lateral derecha para garantizar que ningún carácter rebase el recuadro
+        stream.push("0.09 0.09 0.14 rg", `${maxTextX} ${boxY + 1} 12 ${cardH - 2} re f`);
+        stream.push("0.24 0.25 0.36 RG", "1 w", `${boxX} ${boxY} ${boxW} ${cardH} re S`);
+
+        y = boxY - 12;
+      }
+
+      pages.push({ stream: stream.join("\n"), xobjects: new Map(pageXObjects) });
+
+      const pageObjIds = [];
+      for (const p of pages) {
+        const contentId = nextId++;
+        const pageId = nextId++;
+        pageObjIds.push(pageId);
+        const pStr = p.stream;
+        const pBytes = new TextEncoder().encode(pStr);
+        objects.push({
+          id: contentId,
+          type: "binary",
+          dict: `<< /Length ${pBytes.length} >>`,
+          data: pBytes
+        });
+
+        const xobjEntries = Array.from(p.xobjects.entries())
+          .map(([k, id]) => `/${k} ${id} 0 R`)
+          .join(" ");
+        const resourcesDict = xobjEntries
+          ? `<< /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${xobjEntries} >> >>`
+          : `<< /Font << /F1 3 0 R /F2 4 0 R >> >>`;
+
+        objects.push({
+          id: pageId,
+          type: "text",
+          body: `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources ${resourcesDict} /Contents ${contentId} 0 R >>`
+        });
+      }
+
+      objects.push({
+        id: 2,
+        type: "text",
+        body: `<< /Type /Pages /Kids [${pageObjIds.map(id => id + " 0 R").join(" ")}] /Count ${pageObjIds.length} >>`
+      });
+
+      objects.sort((a, b) => a.id - b.id);
+
+      const headerBytes = new TextEncoder().encode("%PDF-1.4\n");
+      const chunks = [headerBytes];
+      const offsets = [0];
+      let currentOffset = headerBytes.length;
+
+      for (const obj of objects) {
+        offsets[obj.id] = currentOffset;
+        let objBytes;
+        if (obj.type === "binary") {
+          const prefix = new TextEncoder().encode(`${obj.id} 0 obj\n${obj.dict}\nstream\n`);
+          const suffix = new TextEncoder().encode(`\nendstream\nendobj\n`);
+          objBytes = new Uint8Array(prefix.length + obj.data.length + suffix.length);
+          objBytes.set(prefix, 0);
+          objBytes.set(obj.data, prefix.length);
+          objBytes.set(suffix, prefix.length + obj.data.length);
+        } else {
+          objBytes = new TextEncoder().encode(`${obj.id} 0 obj\n${obj.body}\nendobj\n`);
+        }
+        chunks.push(objBytes);
+        currentOffset += objBytes.length;
+      }
+
+      const xrefStart = currentOffset;
+      let xrefStr = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objects.length; i++) {
+        xrefStr += String(offsets[i] || 0).padStart(10, "0") + " 00000 n \n";
+      }
+      xrefStr += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+      chunks.push(new TextEncoder().encode(xrefStr));
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+  </script>
+</head>
+<body class="min-h-screen">
+
+  <!-- HEADER SUPERIOR FIJO -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-header border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('todos')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#E50914] to-rose-900 flex items-center justify-center shadow-lg border border-white/15">
+            <span class="font-display font-extrabold text-sm tracking-tighter text-white">RHP</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-base tracking-tight text-white">RHPlay</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">Catálogo</span>
+            </div>
+            <p id="db-status-label" class="text-[11px] text-slate-400 truncate max-w-[165px]">Cargando catálogo...</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openImportModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 active:scale-95 transition text-xs font-semibold text-white border border-white/10">
+            <span class="text-amber-400">📂</span>
+            <span>Cargar BD</span>
+          </button>
+          <button onclick="openSearchTab()" class="w-9 h-9 rounded-full bg-white/10 active:scale-95 transition flex items-center justify-center border border-white/10" aria-label="Buscar y filtrar">
+            <span class="text-sm text-slate-200">🔍</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 mt-3 overflow-x-auto no-scrollbar pb-0.5">
+        <button id="pill-todos" onclick="switchTab('todos')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-[#E50914] text-white shadow-lg">
+          <span>✨</span>
+          <span>Todos (20 al azar)</span>
+        </button>
+        <button id="pill-peliculas" onclick="switchTab('peliculas')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-[#14141F] text-slate-300 border border-white/10">
+          <span>🎬</span>
+          <span>Películas</span>
+        </button>
+        <button id="pill-series" onclick="switchTab('series')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-[#14141F] text-slate-300 border border-white/10">
+          <span>📺</span>
+          <span>Series</span>
+        </button>
+        <button id="pill-coleccion" onclick="switchTab('coleccion')" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-[#14141F] text-slate-300 border border-white/10">
+          <span>🔖</span>
+          <span>Mi Colección</span>
+          <span id="badge-coleccion-top" class="ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] bg-white/15 text-white">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="app-content" class="max-w-5xl mx-auto px-4 pt-28" style="padding-top: 138px; scroll-margin-top: 138px;"></main>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-white/10">
+    <div class="max-w-5xl mx-auto grid grid-cols-5 h-16">
+      <button onclick="switchTab('todos')" id="bottom-todos" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-[#E50914]">
+        <span class="text-base leading-none">🔥</span>
+        <span class="text-[10px] font-bold">Todos</span>
+      </button>
+      <button onclick="switchTab('peliculas')" id="bottom-peliculas" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <span class="text-base leading-none">🎬</span>
+        <span class="text-[10px] font-medium">Películas</span>
+      </button>
+      <button onclick="switchTab('series')" id="bottom-series" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <span class="text-base leading-none">📺</span>
+        <span class="text-[10px] font-medium">Series</span>
+      </button>
+      <button onclick="switchTab('buscar')" id="bottom-buscar" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 text-slate-400">
+        <span class="text-base leading-none">🎛️</span>
+        <span class="text-[10px] font-medium">Filtrar</span>
+      </button>
+      <button onclick="switchTab('coleccion')" id="bottom-coleccion" class="bottom-nav-btn relative flex flex-col items-center justify-center gap-1 text-slate-400">
+        <div class="relative">
+          <span class="text-base leading-none">❤️</span>
+          <span id="badge-coleccion-bottom" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#E50914] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[10px] font-medium">Colección</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL DE FICHA TÉCNICA COMPLETA -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-black/85 overflow-y-auto">
+    <div class="min-h-screen flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div id="detail-modal-card" class="w-full max-w-2xl bg-[#14141F] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl animate-fade"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE IMPORTACIÓN DE BASE DE DATOS -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#14141F] border border-white/15 rounded-3xl p-5 shadow-2xl animate-fade">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-sm">🗄️</div>
+          <h3 class="font-display font-bold text-lg text-white">Cargar Catálogo Local</h3>
+        </div>
+        <button onclick="closeImportModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 text-sm">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed mb-4">
+        Selecciona tu archivo <strong class="text-white">CineCatalogo_data.zip</strong> o elige directamente la carpeta <strong class="text-white">CineCatalogo_data</strong> en tu teléfono para cargar tu base SQLite y todas las carátulas al instante (100% offline).
+      </p>
+
+      <div class="space-y-3">
+        <label class="block w-full p-4 rounded-2xl bg-[#1C1C2B] border border-dashed border-red-500/50 cursor-pointer transition active:scale-[0.99]">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-red-600/20 text-red-400 flex items-center justify-center shrink-0 text-lg">📦</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-white">Seleccionar archivo .ZIP</p>
+              <p class="text-[11px] text-slate-400 truncate">Ej: CineCatalogo_data.zip (Recomendado en móvil)</p>
+            </div>
+            <span class="text-slate-400 text-sm">›</span>
+          </div>
+          <input type="file" id="input-zip" accept=".zip,application/zip,application/x-zip-compressed" class="hidden" onchange="handleZipUpload(event)" />
+        </label>
+
+        <label class="block w-full p-4 rounded-2xl bg-[#1C1C2B] border border-dashed border-amber-500/40 cursor-pointer transition active:scale-[0.99]">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 text-lg">📁</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold text-white">Seleccionar Carpeta o SQLite</p>
+              <p class="text-[11px] text-slate-400 truncate">Carpeta CineCatalogo_data/ o catalogo.sqlite3</p>
+            </div>
+            <span class="text-slate-400 text-sm">›</span>
+          </div>
+          <input type="file" id="input-folder" webkitdirectory directory multiple class="hidden" onchange="handleFolderUpload(event)" />
+        </label>
+
+        <button onclick="loadEmbeddedSample(true)" class="w-full py-2.5 px-4 rounded-xl bg-white/5 text-xs font-semibold text-slate-300 border border-white/10 transition flex items-center justify-center gap-2">
+          <span>↺</span>
+          <span>Restaurar base de muestra incluida</span>
+        </button>
+      </div>
+
+      <div id="import-progress" class="hidden mt-4 p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-xs text-blue-300 flex items-center gap-2">
+        <span>⏳</span>
+        <span id="import-progress-text">Procesando base de datos...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition">
+    <div class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl border border-white/15 flex items-center gap-2">
+      <span id="toast-icon" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-msg">Acción completada</span>
+    </div>
+  </div>
+
+  <canvas id="export-canvas" class="hidden"></canvas>
+
+  <script>
+    const REAL_SAMPLE_VIDEOS = [
+      {
+        id: 1,
+        path: "G:\\Peliculas\\Acción\\10 Minutos Menos (2019) (Bruce Willis)\\10 Minutos Menos (2019).mp4",
+        filename: "10 Minutos Menos (2019).mp4",
+        title: "10 minutos menos",
+        year: "2019",
+        kind: "Película",
+        genres: "Crimen, Acción, Suspense, Misterio",
+        cast: "Michael Chiklis, Bruce Willis, Meadow Williams, Kyle Schmid, Texas Battle",
+        company: "MoviePass Films, Potato Eater Productions, EFO Films, Grindstone Entertainment Group",
+        synopsis: "Un criminal pierde la memoria tras un atraco fallido a un banco. Para descubrir quién es el responsable de su caída en desgracia, tendrá que hacer todo lo posible por recuperar los 10 minutos que han desaparecido de su mente.",
+        posterFile: "movie_552865_w780.jpg",
+        posterUrl: "",
+        tmdb_id: "552865",
+        status: "Identificado",
+        country: "United States of America",
+        category: "Acción"
+      }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      "Acción", "Comedia", "Ciencia Ficción", "Crimen", "Terror", "Suspenso",
+      "Artes Marciales", "Automovilismo", "Aventura", "Romance", "Bélico",
+      "Catrastofe", "Comando", "Contrabando", "Cubana", "Deporte", "Drama",
+      "Erótico", "Fantasia", "Histórico & Biográfico", "Juvenil",
+      "Marvel & Comic", "Musical", "Oeste", "Policiaco", "Prición", "Supervivencia"
+    ];
+
+    const state = {
+      videos: [],
+      categories: [],
+      directories: [],
+      posterMap: {},
+      config: { language: "es-ES" },
+      sourceName: "Muestra CineCatalogo_data",
+      activeTab: "todos",
+      selectedCategory: null,
+      random20Cache: [],
+      categoryPreviewCache: {},
+      collectionIds: new Set(),
+      filters: {
+        query: "",
+        kind: "Todos",
+        category: "Todas",
+        year: "Todos",
+        actor: ""
+      }
+    };
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function createFallbackPosterSVG(title, year, category) {
+      const safeTitle = (title || "Sin Título").slice(0, 34);
+      const safeCat = (category || "Catálogo").slice(0, 22);
+      const safeYear = year || "";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E1E2E"/>
+              <stop offset="55%" stop-color="#12121A"/>
+              <stop offset="100%" stop-color="#3B0A10"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="600" fill="url(#g)"/>
+          <rect x="20" y="20" width="360" height="560" rx="18" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <text x="200" y="75" fill="#E50914" font-family="sans-serif" font-weight="800" font-size="22" text-anchor="middle" letter-spacing="3">RHPLAY</text>
+          <rect x="110" y="95" width="180" height="28" rx="14" fill="rgba(255,255,255,0.08)"/>
+          <text x="200" y="114" fill="#F59E0B" font-family="sans-serif" font-weight="700" font-size="13" text-anchor="middle">${escapeHtml(safeCat.toUpperCase())}</text>
+          <circle cx="200" cy="270" r="54" fill="rgba(229,9,20,0.15)" stroke="#E50914" stroke-width="2"/>
+          <polygon points="188,248 224,270 188,292" fill="#F8FAFC"/>
+          <text x="200" y="395" fill="#F8FAFC" font-family="sans-serif" font-weight="800" font-size="22" text-anchor="middle">${escapeHtml(safeTitle.slice(0, 22))}</text>
+          <text x="200" y="425" fill="#E2E8F0" font-family="sans-serif" font-weight="700" font-size="20" text-anchor="middle">${escapeHtml(safeTitle.slice(22, 44))}</text>
+          <text x="200" y="545" fill="#94A3B8" font-family="sans-serif" font-weight="700" font-size="18" text-anchor="middle">${escapeHtml(safeYear)}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function resolvePosterSrc(video) {
+      if (video.posterFile) {
+        const key = video.posterFile.toLowerCase();
+        if (state.posterMap[key]) return state.posterMap[key];
+      }
+      if (video.poster) {
+        const base = video.poster.split(/[\\/]/).pop().toLowerCase();
+        if (base && state.posterMap[base]) return state.posterMap[base];
+      }
+      if (video.posterUrl) return video.posterUrl;
+      return createFallbackPosterSVG(video.title, video.year, video.category);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function safeInitIcons() {
+      try {
+        if (typeof window.lucide !== "undefined" && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg, color = "emerald") {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toast-icon");
+      const text = document.getElementById("toast-msg");
+      text.textContent = msg;
+      icon.className = `w-2 h-2 rounded-full ${color === "red" ? "bg-red-500" : color === "amber" ? "bg-amber-400" : "bg-emerald-400"}`;
+      toast.classList.remove("opacity-0", "-translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    async function parseSqliteBuffer(uint8Array, sourceLabel) {
+      const reader = new PureSqliteReader(uint8Array);
+      const tables = reader.getAllTables();
+
+      const rawVideos = tables["videos"] || [];
+      const parsedVideos = rawVideos.map((obj, idx) => {
+        const posterPath = obj.poster || "";
+        const posterFile = posterPath ? String(posterPath).split(/[\\/]/).pop() : "";
+        const rawKind = String(obj.kind || "").trim();
+        let normKind = "Película";
+        if (/serie/i.test(rawKind) || /serie/i.test(String(obj.path || ""))) {
+          normKind = "Serie";
+        } else if (rawKind) {
+          normKind = rawKind;
+        }
+        return {
+          id: obj.id ?? (idx + 1),
+          path: obj.path || "",
+          filename: obj.filename || "",
+          title: obj.title || obj.filename || `Título #${idx + 1}`,
+          year: obj.year ? String(obj.year) : "",
+          kind: normKind,
+          genres: obj.genres || "",
+          cast: obj.cast || "",
+          company: obj.company || "",
+          synopsis: obj.synopsis || "Sin sinopsis disponible en la ficha.",
+          poster: posterPath,
+          posterFile: posterFile,
+          tmdb_id: obj.tmdb_id || "",
+          status: obj.status || "",
+          country: obj.country || "",
+          category: String(obj.category || "Sin categoría").trim()
+        };
+      });
+
+      const catSet = new Set();
+      for (const r of (tables["categories"] || [])) {
+        if (r.name) catSet.add(String(r.name).trim());
+      }
+      const dirs = [];
+      for (const r of (tables["directories"] || [])) {
+        dirs.push({ id: r.id, name: r.name, parent_id: r.parent_id });
+        if (r.parent_id !== null && r.name) catSet.add(String(r.name).trim());
+      }
+      parsedVideos.forEach(v => {
+        if (v.category) catSet.add(v.category);
+      });
+
+      state.videos = parsedVideos;
+      state.categories = Array.from(catSet).sort((a, b) => a.localeCompare(b, "es"));
+      state.directories = dirs;
+      state.sourceName = sourceLabel;
+      state.selectedCategory = null;
+      regenerateRandomCaches();
+      await loadCollectionFromAllSources();
+      updateCollectionBadges();
+      document.getElementById("db-status-label").textContent = `${state.videos.length} títulos · ${state.sourceName}`;
+      renderApp();
+    }
+
+    async function handleZipUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const prog = document.getElementById("import-progress");
+      const progText = document.getElementById("import-progress-text");
+      prog.classList.remove("hidden");
+      progText.textContent = "Descomprimiendo ZIP y leyendo carátulas...";
+
+      try {
+        const entries = await extractZipEntries(await file.arrayBuffer());
+        let sqliteData = null;
+        const newPosterMap = {};
+
+        const newPosterBlobs = {};
+
+        for (const entry of entries) {
+          if (entry.isDir) continue;
+          const lower = entry.name.toLowerCase();
+          const baseName = entry.name.split("/").pop().toLowerCase();
+
+          if (lower.endsWith(".sqlite3") || lower.endsWith(".sqlite") || lower.endsWith(".db")) {
+            sqliteData = entry.data;
+          } else if (lower.endsWith("config.json")) {
+            try {
+              state.config = JSON.parse(new TextDecoder("utf-8").decode(entry.data));
+            } catch (e) {}
+          } else if (/\.(jpg|jpeg|png|webp)$/i.test(lower)) {
+            const mime = lower.endsWith(".png") ? "image/png" : lower.endsWith(".webp") ? "image/webp" : "image/jpeg";
+            const blob = new Blob([entry.data], { type: mime });
+            newPosterBlobs[baseName] = blob;
+            newPosterMap[baseName] = URL.createObjectURL(blob);
+          }
+        }
+
+        if (!sqliteData) {
+          throw new Error("No se encontró catalogo.sqlite3 dentro del ZIP.");
+        }
+
+        Object.values(state.posterMap).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+        state.posterMap = newPosterMap;
+
+        progText.textContent = "Guardando base de datos en el dispositivo...";
+        await saveCatalogToIndexedDB(sqliteData, newPosterBlobs, file.name, state.config);
+        await parseSqliteBuffer(sqliteData, file.name);
+        closeImportModal();
+        showToast(`¡Catálogo guardado! (${state.videos.length} títulos y ${Object.keys(newPosterMap).length} carátulas)`);
+      } catch (err) {
+        console.error(err);
+        alert("Error al leer el ZIP: " + err.message);
+      } finally {
+        prog.classList.add("hidden");
+        event.target.value = "";
+      }
+    }
+
+    async function handleFolderUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const prog = document.getElementById("import-progress");
+      const progText = document.getElementById("import-progress-text");
+      prog.classList.remove("hidden");
+      progText.textContent = `Leyendo ${files.length} archivos locales...`;
+
+      try {
+        let sqliteFile = null;
+        const newPosterMap = {};
+
+        const newPosterBlobs = {};
+
+        for (const f of files) {
+          const lower = f.name.toLowerCase();
+          if (lower.endsWith(".sqlite3") || lower.endsWith(".sqlite") || lower.endsWith(".db")) {
+            sqliteFile = f;
+          } else if (lower === "config.json") {
+            try {
+              state.config = JSON.parse(await f.text());
+            } catch (e) {}
+          } else if (/\.(jpg|jpeg|png|webp)$/i.test(lower)) {
+            const blob = new Blob([await f.arrayBuffer()], { type: f.type || "image/jpeg" });
+            newPosterBlobs[lower] = blob;
+            newPosterMap[lower] = URL.createObjectURL(blob);
+          }
+        }
+
+        if (!sqliteFile) {
+          throw new Error("No se encontró el archivo catalogo.sqlite3 en la selección.");
+        }
+
+        Object.values(state.posterMap).forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+        state.posterMap = newPosterMap;
+
+        const buf = new Uint8Array(await sqliteFile.arrayBuffer());
+        await saveCatalogToIndexedDB(buf, newPosterBlobs, "Carpeta Local", state.config);
+        await parseSqliteBuffer(buf, "Carpeta Local");
+        closeImportModal();
+        showToast(`¡Carpeta guardada! (${state.videos.length} títulos)`);
+      } catch (err) {
+        console.error(err);
+        alert("Error al cargar carpeta: " + err.message);
+      } finally {
+        prog.classList.add("hidden");
+        event.target.value = "";
+      }
+    }
+
+    async function loadEmbeddedSample(notify = false) {
+      state.videos = [...REAL_SAMPLE_VIDEOS];
+      state.categories = [...DEFAULT_CATEGORIES];
+      state.sourceName = "Muestra CineCatalogo_data";
+      state.selectedCategory = null;
+      regenerateRandomCaches();
+      await loadCollectionFromAllSources();
+      updateCollectionBadges();
+      document.getElementById("db-status-label").textContent = `${state.videos.length} título · ${state.sourceName}`;
+      renderApp();
+      if (notify) {
+        closeImportModal();
+        showToast("Muestra restaurada. Pulsa 'Cargar BD' para abrir tu ZIP completo.", "amber");
+      }
+    }
+
+    function regenerateRandomCaches() {
+      state.random20Cache = shuffleArray(state.videos).slice(0, 20);
+      state.categoryPreviewCache = {};
+    }
+
+    function getFiveRandomForCategory(catName, kindFilter = null) {
+      const cacheKey = `${kindFilter || "ALL"}::${catName}`;
+      if (!state.categoryPreviewCache[cacheKey]) {
+        const matching = state.videos.filter(v => {
+          const matchCat = (v.category || "").toLowerCase() === catName.toLowerCase();
+          const matchKind = !kindFilter || (v.kind || "").toLowerCase() === kindFilter.toLowerCase();
+          return matchCat && matchKind;
+        });
+        state.categoryPreviewCache[cacheKey] = shuffleArray(matching).slice(0, 5);
+      }
+      return state.categoryPreviewCache[cacheKey];
+    }
+
+
+    // =========================================================================
+    // PERSISTENCIA RESILIENTE DE "MI COLECCIÓN" (MULTI-ALMACÉN + RE-VINCULACIÓN)
+    // =========================================================================
+    const COL_STORAGE_KEYS = [
+      "rhplay_collection_ids",
+      "rhplay_collection_ids_v1",
+      "rhplay_collection_backup_ids"
+    ];
+    const COL_META_KEY = "rhplay_collection_meta_v1";
+
+    function normalizeVideoSignature(v) {
+      const t = String(v.title || "").trim().toLowerCase();
+      const y = String(v.year || "").trim();
+      const k = String(v.kind || "").trim().toLowerCase();
+      return `${t}__${y}__${k}`;
+    }
+
+    function readCollectionFromWindowName() {
+      try {
+        if (!window.name) return [];
+        const match = window.name.match(/RHPLAY_COL_V1=(\[[\d,\s]*\])/);
+        if (!match) return [];
+        const arr = JSON.parse(match[1]);
+        return Array.isArray(arr) ? arr.map(Number).filter(n => !Number.isNaN(n)) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeCollectionToWindowName(idsArray) {
+      try {
+        const clean = Array.from(new Set(idsArray.map(Number).filter(n => !Number.isNaN(n))));
+        const tag = `RHPLAY_COL_V1=${JSON.stringify(clean)}`;
+        if (/RHPLAY_COL_V1=\[[\d,\s]*\]/.test(window.name || "")) {
+          window.name = window.name.replace(/RHPLAY_COL_V1=\[[\d,\s]*\]/, tag);
+        } else {
+          window.name = (window.name ? window.name + " | " : "") + tag;
+        }
+      } catch (e) {}
+    }
+
+    function readCollectionFromUrlHash() {
+      try {
+        const h = window.location.hash || "";
+        const m = h.match(/col=([0-9,]+)/);
+        if (!m) return [];
+        return m[1].split(",").map(Number).filter(n => !Number.isNaN(n) && n > 0);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeCollectionToUrlHash(idsArray) {
+      try {
+        const clean = Array.from(new Set(idsArray.map(Number).filter(n => !Number.isNaN(n) && n > 0)));
+        if (!clean.length) return;
+        const param = `col=${clean.join(",")}`;
+        const h = window.location.hash || "";
+        if (/col=[0-9,]*/.test(h)) {
+          const nextHash = h.replace(/col=[0-9,]*/, param);
+          history.replaceState(null, "", nextHash);
+        } else {
+          const sep = h && h !== "#" ? (h.endsWith("&") ? "" : "&") : "#";
+          history.replaceState(null, "", `${h || "#"}${sep === "#" ? "" : sep}${param}`);
+        }
+      } catch (e) {}
+    }
+
+    async function loadCollectionFromAllSources() {
+      const mergedIds = new Set();
+      let savedMeta = null;
+
+      // 1. LocalStorage en múltiples claves
+      for (const key of COL_STORAGE_KEYS) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              parsed.forEach(id => {
+                const n = Number(id);
+                if (!Number.isNaN(n)) mergedIds.add(n);
+              });
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. window.name y URL hash
+      readCollectionFromWindowName().forEach(n => mergedIds.add(n));
+      readCollectionFromUrlHash().forEach(n => mergedIds.add(n));
+
+      // 3. IndexedDB (respaldo de IDs + firmas de título/año para sobrevivir cambios de versión o IDs)
+      try {
+        const db = await openCatalogDB();
+        const rec = await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get(COL_META_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+        if (rec) {
+          savedMeta = rec;
+          if (Array.isArray(rec.ids)) {
+            rec.ids.forEach(id => {
+              const n = Number(id);
+              if (!Number.isNaN(n)) mergedIds.add(n);
+            });
+          }
+        }
+      } catch (e) {}
+
+      // Si ya tenemos el catálogo cargado, re-vincular por firma si algún ID cambió al actualizar BD
+      if (savedMeta && Array.isArray(savedMeta.signatures) && state.videos.length > 0) {
+        const sigSet = new Set(savedMeta.signatures);
+        state.videos.forEach(v => {
+          if (sigSet.has(normalizeVideoSignature(v))) {
+            mergedIds.add(Number(v.id));
+          }
+        });
+      }
+
+      state.collectionIds = mergedIds;
+      await persistCollectionEverywhere();
+      updateCollectionBadges();
+    }
+
+    async function persistCollectionEverywhere() {
+      const idsArray = Array.from(state.collectionIds).map(Number).filter(n => !Number.isNaN(n));
+      const serialized = JSON.stringify(idsArray);
+
+      for (const key of COL_STORAGE_KEYS) {
+        try {
+          localStorage.setItem(key, serialized);
+        } catch (e) {}
+      }
+      writeCollectionToWindowName(idsArray);
+      writeCollectionToUrlHash(idsArray);
+
+      const signatures = state.videos
+        .filter(v => state.collectionIds.has(Number(v.id)))
+        .map(v => normalizeVideoSignature(v));
+
+      try {
+        const db = await openCatalogDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          store.put({
+            ids: idsArray,
+            signatures,
+            updatedAt: Date.now()
+          }, COL_META_KEY);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+    }
+
+    function toggleCollection(videoId, event) {
+      if (event) event.stopPropagation();
+      const idNum = Number(videoId);
+      if (state.collectionIds.has(idNum)) {
+        state.collectionIds.delete(idNum);
+        showToast("Quitado de Mi Colección", "red");
+      } else {
+        state.collectionIds.add(idNum);
+        showToast("Añadido a Mi Colección");
+      }
+      persistCollectionEverywhere();
+      updateCollectionBadges();
+      renderApp();
+    }
+
+    function updateCollectionBadges() {
+      const count = state.collectionIds.size;
+      const topBadge = document.getElementById("badge-coleccion-top");
+      const botBadge = document.getElementById("badge-coleccion-bottom");
+      if (topBadge) topBadge.textContent = count;
+      if (botBadge) {
+        botBadge.textContent = count;
+        botBadge.classList.toggle("hidden", count === 0);
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      state.selectedCategory = null;
+
+      const pills = ["todos", "peliculas", "series", "coleccion"];
+      pills.forEach(p => {
+        const el = document.getElementById(`pill-${p}`);
+        if (!el) return;
+        if (p === tab) {
+          el.className = "nav-pill px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-[#E50914] text-white shadow-lg";
+        } else {
+          el.className = "nav-pill px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-[#14141F] text-slate-300 border border-white/10";
+        }
+      });
+
+      const bottoms = ["todos", "peliculas", "series", "buscar", "coleccion"];
+      bottoms.forEach(b => {
+        const el = document.getElementById(`bottom-${b}`);
+        if (!el) return;
+        if (b === tab) {
+          el.classList.remove("text-slate-400");
+          el.classList.add("text-[#E50914]");
+        } else {
+          el.classList.remove("text-[#E50914]");
+          el.classList.add("text-slate-400");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderApp();
+    }
+
+    function openSearchTab() {
+      switchTab("buscar");
+      setTimeout(() => {
+        const inp = document.getElementById("search-title-input");
+        if (inp) inp.focus();
+      }, 120);
+    }
+
+    let _ignoringPopstate = false;
+
+    function pushNavHistoryState() {
+      try {
+        history.pushState(
+          {
+            rhplayNav: true,
+            tab: state.activeTab,
+            category: state.selectedCategory,
+            modalOpen: !document.getElementById("detail-modal").classList.contains("hidden")
+          },
+          ""
+        );
+      } catch (e) {}
+    }
+
+    function openCategoryFolder(catName) {
+      state.selectedCategory = catName;
+      pushNavHistoryState();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      renderApp();
+    }
+
+    function exitCategoryFolder(fromPopstate = false) {
+      if (!state.selectedCategory) return;
+      state.selectedCategory = null;
+      if (!fromPopstate) {
+        try {
+          if (history.state && history.state.rhplayNav) {
+            _ignoringPopstate = true;
+            history.back();
+            setTimeout(() => { _ignoringPopstate = false; }, 120);
+          }
+        } catch (e) {}
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      renderApp();
+    }
+
+    function handleDeviceBackButton() {
+      // 1. Si está abierta la ficha detallada, cerrarla primero
+      const detailModal = document.getElementById("detail-modal");
+      if (detailModal && !detailModal.classList.contains("hidden")) {
+        closeDetailModal();
+        return true;
+      }
+      // 2. Si está abierto el modal de importar BD, cerrarlo
+      const importModal = document.getElementById("import-modal");
+      if (importModal && !importModal.classList.contains("hidden")) {
+        closeImportModal();
+        return true;
+      }
+      // 3. Si estamos dentro de una categoría, regresar a la lista de categorías
+      if (state.selectedCategory) {
+        exitCategoryFolder(true);
+        return true;
+      }
+      // 4. Si estamos en otra pestaña distinta de "todos", regresar a "todos"
+      if (state.activeTab !== "todos") {
+        state.activeTab = "todos";
+        state.selectedCategory = null;
+        const pills = ["todos", "peliculas", "series", "coleccion"];
+        pills.forEach(p => {
+          const el = document.getElementById(`pill-${p}`);
+          if (!el) return;
+          el.className = p === "todos"
+            ? "nav-pill px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-[#E50914] text-white shadow-lg"
+            : "nav-pill px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-[#14141F] text-slate-300 border border-white/10";
+        });
+        const bottoms = ["todos", "peliculas", "series", "buscar", "coleccion"];
+        bottoms.forEach(b => {
+          const el = document.getElementById(`bottom-${b}`);
+          if (!el) return;
+          if (b === "todos") {
+            el.classList.remove("text-slate-400");
+            el.classList.add("text-[#E50914]");
+          } else {
+            el.classList.remove("text-[#E50914]");
+            el.classList.add("text-slate-400");
+          }
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+        renderApp();
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener("popstate", (event) => {
+      if (_ignoringPopstate) return;
+      const handled = handleDeviceBackButton();
+      // Mantiene un estado centinela para que el botón atrás del móvil siga navegando dentro de la app
+      try {
+        history.pushState({ rhplaySentinel: true, t: Date.now() }, "");
+      } catch (e) {}
+      if (!handled) {
+        showToast("Ya estás en el inicio de RHPlay", "amber");
+      }
+    });
+
+    // Inicializar estado centinela en el historial al cargar
+    try {
+      history.replaceState({ rhplayBase: true }, "");
+      history.pushState({ rhplaySentinel: true }, "");
+    } catch (e) {}
+
+    function openImportModal() {
+      document.getElementById("import-modal").classList.remove("hidden");
+    }
+
+    function closeImportModal() {
+      document.getElementById("import-modal").classList.add("hidden");
+    }
+
+    function renderPosterCard(video, compact = false) {
+      const inCol = state.collectionIds.has(Number(video.id));
+      const posterSrc = resolvePosterSrc(video);
+      const fallback = createFallbackPosterSVG(video.title, video.year, video.category);
+
+      return `
+        <article onclick="openDetailModal(${video.id})" class="group relative bg-[#1C1C2B] rounded-2xl overflow-hidden border border-white/10 shadow-lg card-press cursor-pointer flex flex-col">
+          <div class="relative poster-aspect w-full bg-slate-900 overflow-hidden">
+            <img
+              src="${posterSrc}"
+              onerror="this.onerror=null;this.src='${fallback}';"
+              alt="${escapeHtml(video.title)}"
+              loading="lazy"
+              class="w-full h-full object-cover transition"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]"></div>
+
+            <div class="absolute top-2 left-2 flex items-center gap-1">
+              ${video.year ? `<span class="px-1.5 py-0.5 rounded-md bg-black/75 text-[10px] font-bold text-amber-400 border border-white/10">${escapeHtml(video.year)}</span>` : ""}
+            </div>
+
+            <button
+              onclick="toggleCollection(${video.id}, event)"
+              title="${inCol ? "Quitar de Mi Colección" : "Añadir a Mi Colección"}"
+              class="absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition active:scale-90 ${inCol ? "bg-[#E50914] text-white shadow-lg" : "bg-black/60 text-white border border-white/15"}"
+            >
+              ${inCol ? "✓" : "+"}
+            </button>
+
+            <div class="absolute bottom-2 left-2 right-2">
+              <span class="inline-block px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-slate-200 truncate max-w-full">
+                ${escapeHtml(video.category || video.kind)}
+              </span>
+            </div>
+          </div>
+
+          <div class="p-2.5 flex-1 flex flex-col justify-between">
+            <h3 class="font-display font-bold ${compact ? "text-xs" : "text-sm"} text-white line-clamp-2 leading-snug">
+              ${escapeHtml(video.title)}
+            </h3>
+            <p class="text-[11px] text-slate-400 truncate mt-1">
+              ${escapeHtml(video.genres || video.kind)}
+            </p>
+          </div>
+        </article>
+      `;
+    }
+
+    function openDetailModal(videoId) {
+      const video = state.videos.find(v => Number(v.id) === Number(videoId));
+      if (!video) return;
+
+      const inCol = state.collectionIds.has(Number(video.id));
+      const posterSrc = resolvePosterSrc(video);
+      const fallback = createFallbackPosterSVG(video.title, video.year, video.category);
+
+      const modal = document.getElementById("detail-modal");
+      const card = document.getElementById("detail-modal-card");
+
+      card.innerHTML = `
+        <div class="relative">
+          <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-950">
+            <img src="${posterSrc}" onerror="this.onerror=null;this.src='${fallback}';" class="w-full h-full object-cover opacity-40" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]"></div>
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+              <button onclick="closeDetailModal()" class="px-3.5 py-2 rounded-full bg-black/80 text-white text-xs font-bold flex items-center gap-1.5 border border-white/20 shadow-lg active:scale-95">
+                <span>←</span>
+                <span>Volver</span>
+              </button>
+              <button onclick="closeDetailModal()" aria-label="Cerrar ficha" class="w-9 h-9 rounded-full bg-black/80 text-white flex items-center justify-center border border-white/20 shadow-lg active:scale-90 text-sm">✕</button>
+            </div>
+          </div>
+
+          <div class="px-5 -mt-32 relative z-10 flex gap-4 items-end">
+            <img
+              src="${posterSrc}"
+              onerror="this.onerror=null;this.src='${fallback}';"
+              alt="${escapeHtml(video.title)}"
+              class="w-28 sm:w-36 poster-aspect object-cover rounded-2xl shadow-2xl border-2 border-white/15 shrink-0 bg-slate-900"
+            />
+            <div class="pb-1 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-[#E50914] text-white text-[10px] font-bold uppercase tracking-wider">
+                  ${escapeHtml(video.kind)}
+                </span>
+                ${video.year ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold">${escapeHtml(video.year)}</span>` : ""}
+                ${video.category ? `<span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-200 text-xs font-medium">${escapeHtml(video.category)}</span>` : ""}
+              </div>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-tight">
+                ${escapeHtml(video.title)}
+              </h2>
+              ${video.country ? `<p class="text-xs text-slate-400 mt-1">${escapeHtml(video.country)}</p>` : ""}
+            </div>
+          </div>
+
+          <div class="px-5 mt-5 flex gap-2.5">
+            <button
+              onclick="closeDetailModal()"
+              class="py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-[#1C1C2B] text-white border border-white/15 flex items-center justify-center gap-1.5 transition active:scale-95 shrink-0"
+            >
+              <span>← Regresar</span>
+            </button>
+            <button
+              onclick="toggleCollection(${video.id}); openDetailModal(${video.id});"
+              class="flex-1 py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95 ${inCol ? "bg-emerald-600 text-white shadow-lg" : "bg-[#E50914] text-white shadow-lg"}"
+            >
+              <span>${inCol ? "✓ En Mi Colección" : "+ Añadir a Mi Colección"}</span>
+            </button>
+          </div>
+
+          <div class="p-5 space-y-4 text-sm">
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Sinopsis</h4>
+              <p class="text-slate-200 leading-relaxed text-xs sm:text-sm bg-white/5 p-3.5 rounded-2xl border border-white/5">
+                ${escapeHtml(video.synopsis || "Sin sinopsis registrada.")}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-white/5 p-3.5 rounded-2xl border border-white/5">
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">Actores Principales</h4>
+                <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(video.cast || "No especificado")}</p>
+              </div>
+              <div class="bg-white/5 p-3.5 rounded-2xl border border-white/5">
+                <h4 class="text-[11px] font-bold uppercase tracking-wider text-red-400 mb-1">Géneros y Estudio</h4>
+                <p class="text-xs text-slate-200 leading-relaxed"><strong>Géneros:</strong> ${escapeHtml(video.genres || "—")}</p>
+                <p class="text-xs text-slate-400 mt-1 line-clamp-2"><strong>Productora:</strong> ${escapeHtml(video.company || "—")}</p>
+              </div>
+            </div>
+
+            ${video.filename ? `
+              <div class="bg-black/40 px-3.5 py-2.5 rounded-xl border border-white/5 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-400 truncate"><strong class="text-slate-300">Archivo:</strong> ${escapeHtml(video.filename)}</span>
+                ${video.tmdb_id ? `<span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-300 shrink-0">TMDB #${escapeHtml(video.tmdb_id)}</span>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      pushNavHistoryState();
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detail-modal").classList.add("hidden");
+    }
+
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") closeDetailModal();
+    });
+
+    function renderApp() {
+      const container = document.getElementById("app-content");
+
+      const sampleBanner = (state.videos.length <= 1 && state.sourceName === 'Muestra CineCatalogo_data') ? `
+        <div class="mb-5 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-red-500/10 to-transparent border border-amber-500/30 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-base shrink-0">ℹ️</span>
+            <p class="text-xs text-slate-200 leading-snug">
+              Estás viendo la muestra inicial. Pulsa <strong class="text-amber-300">Cargar BD</strong> arriba para abrir tu archivo <strong class="text-white">CineCatalogo_data.zip</strong> completo.
+            </p>
+          </div>
+          <button onclick="openImportModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shrink-0 active:scale-95">
+            Abrir ZIP
+          </button>
+        </div>
+      ` : "";
+
+      if (state.activeTab === "todos") {
+        renderTodosView(container, sampleBanner);
+      } else if (state.activeTab === "peliculas") {
+        renderKindCategoriesView(container, "Película", "Películas", sampleBanner);
+      } else if (state.activeTab === "series") {
+        renderKindCategoriesView(container, "Serie", "Series", sampleBanner);
+      } else if (state.activeTab === "buscar") {
+        renderSearchFilterView(container);
+      } else if (state.activeTab === "coleccion") {
+        renderCollectionView(container);
+      }
+    }
+
+    function renderTodosView(container, banner) {
+      const items = state.random20Cache;
+      const featured = items[0];
+
+      const heroHtml = featured ? `
+        <section onclick="openDetailModal(${featured.id})" class="relative rounded-3xl overflow-hidden mb-6 border border-white/15 shadow-2xl cursor-pointer card-press">
+          <div class="relative h-64 sm:h-80 w-full">
+            <img src="${resolvePosterSrc(featured)}" onerror="this.onerror=null;this.src='${createFallbackPosterSVG(featured.title, featured.year, featured.category)}';" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0F]"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-[#E50914] text-white text-[10px] font-extrabold uppercase tracking-wider shadow-lg">Destacado al azar</span>
+              <span class="px-2.5 py-1 rounded-full bg-black/60 text-amber-400 text-xs font-bold border border-white/10">${escapeHtml(featured.year)}</span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="text-xs font-semibold text-amber-400 mb-0.5">${escapeHtml(featured.category)} · ${escapeHtml(featured.kind)}</p>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">${escapeHtml(featured.title)}</h2>
+              <p class="text-xs text-slate-300 line-clamp-2 mt-1 max-w-xl">${escapeHtml(featured.synopsis)}</p>
+            </div>
+          </div>
+        </section>
+      ` : "";
+
+      container.innerHTML = `
+        <div class="animate-fade">
+          ${banner}
+          ${heroHtml}
+
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-display font-extrabold text-lg sm:text-xl text-white flex items-center gap-2">
+                <span>Explorar Todos</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-300">${items.length} títulos</span>
+              </h2>
+              <p class="text-xs text-slate-400">Selección aleatoria de todo tu catálogo</p>
+            </div>
+            <button onclick="regenerateRandomCaches(); renderApp(); showToast('20 títulos mezclados al azar');" class="px-3.5 py-2 rounded-xl bg-[#1C1C2B] border border-white/10 text-xs font-bold text-white flex items-center gap-1.5 active:scale-95 transition">
+              <span>🔀</span>
+              <span>Mezclar</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+            ${items.map(v => renderPosterCard(v)).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKindCategoriesView(container, kindTarget, labelPlural, banner) {
+      if (state.selectedCategory) {
+        const catItems = state.videos.filter(v => {
+          const matchCat = (v.category || "").toLowerCase() === state.selectedCategory.toLowerCase();
+          const matchKind = (v.kind || "").toLowerCase() === kindTarget.toLowerCase();
+          return matchCat && matchKind;
+        });
+
+        container.innerHTML = `
+          <div class="animate-fade pt-1">
+            <button onclick="exitCategoryFolder()" class="mb-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#1C1C2B] border border-white/15 text-xs sm:text-sm font-bold text-white shadow-lg active:scale-95">
+              <span class="text-amber-400">←</span>
+              <span>Regresar a categorías de ${labelPlural}</span>
+            </button>
+
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">${labelPlural}</span>
+                <h2 class="font-display font-extrabold text-2xl text-white">${escapeHtml(state.selectedCategory)}</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-slate-200">${catItems.length} títulos</span>
+            </div>
+
+            ${catItems.length > 0 ? `
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+                ${catItems.map(v => renderPosterCard(v)).join("")}
+              </div>
+            ` : `
+              <div class="p-8 rounded-3xl bg-[#14141F] border border-white/10 text-center">
+                <p class="text-sm font-bold text-white">Carpeta vacía en ${labelPlural}</p>
+                <p class="text-xs text-slate-400 mt-1">No hay títulos registrados en "${escapeHtml(state.selectedCategory)}" para ${labelPlural.toLowerCase()}.</p>
+              </div>
+            `}
+          </div>
+        `;
+        return;
+      }
+
+      const allCats = state.categories;
+
+      const folderButtonsHtml = allCats.map(cat => {
+        const count = state.videos.filter(v =>
+          (v.category || "").toLowerCase() === cat.toLowerCase() &&
+          (v.kind || "").toLowerCase() === kindTarget.toLowerCase()
+        ).length;
+
+        return `
+          <button onclick="openCategoryFolder('${escapeHtml(cat)}')" class="category-folder-btn">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="category-folder-icon ${count > 0 ? "" : "empty"}">📁</span>
+              <span class="text-xs font-bold text-white truncate">${escapeHtml(cat)}</span>
+            </div>
+            <span class="category-count-pill ${count > 0 ? "" : "empty"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      const categoryCarouselsHtml = allCats.map(cat => {
+        const fiveRandom = getFiveRandomForCategory(cat, kindTarget);
+        if (fiveRandom.length === 0) return "";
+        return `
+          <section class="mb-7">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-[#E50914]"></span>
+                <span>${escapeHtml(cat)}</span>
+              </h3>
+              <button onclick="openCategoryFolder('${escapeHtml(cat)}')" class="text-xs font-bold text-amber-400 flex items-center gap-1">
+                <span>Ver todos</span>
+                <span>›</span>
+              </button>
+            </div>
+            <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+              ${fiveRandom.map(v => `
+                <div class="w-36 sm:w-44 shrink-0">
+                  ${renderPosterCard(v, true)}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="animate-fade">
+          ${banner}
+
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-display font-extrabold text-xl text-white">Carpetas de ${labelPlural}</h2>
+              <p class="text-xs text-slate-400">Elige una categoría o explora 5 títulos al azar por género</p>
+            </div>
+            <button onclick="state.categoryPreviewCache={}; renderApp(); showToast('Vistas previas mezcladas');" class="p-2 rounded-xl bg-[#1C1C2B] border border-white/10 text-sm active:scale-95" title="Mezclar carruseles">
+              🔀
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 mb-8">
+            ${folderButtonsHtml}
+          </div>
+
+          ${categoryCarouselsHtml || `
+            <div class="p-6 rounded-2xl bg-[#14141F] border border-white/10 text-center text-xs text-slate-400">
+              Aún no hay títulos clasificados dentro de ${labelPlural}. Pulsa sobre cualquier carpeta arriba o carga tu ZIP completo.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderSearchFilterView(container) {
+      const years = Array.from(new Set(state.videos.map(v => v.year).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+      const categories = state.categories;
+
+      const filtered = state.videos.filter(v => {
+        const q = state.filters.query.trim().toLowerCase();
+        const act = state.filters.actor.trim().toLowerCase();
+        const matchTitle = !q || (v.title || "").toLowerCase().includes(q) || (v.filename || "").toLowerCase().includes(q);
+        const matchKind = state.filters.kind === "Todos" || (v.kind || "").toLowerCase() === state.filters.kind.toLowerCase();
+        const matchCat = state.filters.category === "Todas" || (v.category || "").toLowerCase() === state.filters.category.toLowerCase();
+        const matchYear = state.filters.year === "Todos" || String(v.year) === String(state.filters.year);
+        const matchActor = !act || (v.cast || "").toLowerCase().includes(act);
+        return matchTitle && matchKind && matchCat && matchYear && matchActor;
+      });
+
+      container.innerHTML = `
+        <div class="animate-fade">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display font-extrabold text-xl text-white">Buscar y Filtrar</h2>
+            <button onclick="resetFilters()" class="text-xs font-semibold text-amber-400">Limpiar filtros</button>
+          </div>
+
+          <div class="bg-[#14141F] p-4 rounded-3xl border border-white/10 space-y-3 mb-5">
+            <div class="relative">
+              <span class="text-sm text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">🔍</span>
+              <input
+                id="search-title-input"
+                type="text"
+                value="${escapeHtml(state.filters.query)}"
+                oninput="state.filters.query=this.value; updateSearchResultsOnly();"
+                placeholder="Buscar por título..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm text-white"
+              />
+            </div>
+
+            <div class="relative">
+              <span class="text-sm text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2">🎭</span>
+              <input
+                type="text"
+                value="${escapeHtml(state.filters.actor)}"
+                oninput="state.filters.actor=this.value; updateSearchResultsOnly();"
+                placeholder="Filtrar por actor principal (ej: Bruce Willis)..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-2xl text-sm text-white"
+              />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Categoría</label>
+                <select onchange="state.filters.category=this.value; updateSearchResultsOnly();" class="w-full px-2.5 py-2 rounded-xl text-xs text-white">
+                  <option value="Todas" ${state.filters.category === "Todas" ? "selected" : ""}>Todas</option>
+                  ${categories.map(c => `<option value="${escapeHtml(c)}" ${state.filters.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Año</label>
+                <select onchange="state.filters.year=this.value; updateSearchResultsOnly();" class="w-full px-2.5 py-2 rounded-xl text-xs text-white">
+                  <option value="Todos" ${state.filters.year === "Todos" ? "selected" : ""}>Todos</option>
+                  ${years.map(y => `<option value="${escapeHtml(y)}" ${state.filters.year === y ? "selected" : ""}>${escapeHtml(y)}</option>`).join("")}
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Carpeta</label>
+                <select onchange="state.filters.kind=this.value; updateSearchResultsOnly();" class="w-full px-2.5 py-2 rounded-xl text-xs text-white">
+                  <option value="Todos" ${state.filters.kind === "Todos" ? "selected" : ""}>Todos</option>
+                  <option value="Película" ${state.filters.kind === "Película" ? "selected" : ""}>Películas</option>
+                  <option value="Serie" ${state.filters.kind === "Serie" ? "selected" : ""}>Series</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="search-results-area">
+            ${renderSearchResultsHtml(filtered)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSearchResultsHtml(filtered) {
+      return `
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-xs text-slate-400"><strong class="text-white">${filtered.length}</strong> resultados encontrados</p>
+        </div>
+        ${filtered.length > 0 ? `
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+            ${filtered.map(v => renderPosterCard(v)).join("")}
+          </div>
+        ` : `
+          <div class="p-8 rounded-3xl bg-[#14141F] border border-white/10 text-center">
+            <p class="text-sm font-bold text-white">Sin coincidencias</p>
+            <p class="text-xs text-slate-400 mt-1">Prueba cambiando el año, categoría o nombre del actor.</p>
+          </div>
+        `}
+      `;
+    }
+
+    function updateSearchResultsOnly() {
+      const area = document.getElementById("search-results-area");
+      if (!area) return;
+      const filtered = state.videos.filter(v => {
+        const q = state.filters.query.trim().toLowerCase();
+        const act = state.filters.actor.trim().toLowerCase();
+        const matchTitle = !q || (v.title || "").toLowerCase().includes(q) || (v.filename || "").toLowerCase().includes(q);
+        const matchKind = state.filters.kind === "Todos" || (v.kind || "").toLowerCase() === state.filters.kind.toLowerCase();
+        const matchCat = state.filters.category === "Todas" || (v.category || "").toLowerCase() === state.filters.category.toLowerCase();
+        const matchYear = state.filters.year === "Todos" || String(v.year) === String(state.filters.year);
+        const matchActor = !act || (v.cast || "").toLowerCase().includes(act);
+        return matchTitle && matchKind && matchCat && matchYear && matchActor;
+      });
+      area.innerHTML = renderSearchResultsHtml(filtered);
+    }
+
+    function resetFilters() {
+      state.filters = { query: "", kind: "Todos", category: "Todas", year: "Todos", actor: "" };
+      renderApp();
+    }
+
+    function renderCollectionView(container) {
+      const selectedVideos = state.videos.filter(v => state.collectionIds.has(Number(v.id)));
+
+      container.innerHTML = `
+        <div class="animate-fade">
+          <div class="bg-gradient-to-br from-[#1C1C2B] to-[#14141F] p-5 rounded-3xl border border-white/10 mb-6 shadow-xl">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Selección Personal</span>
+                <h2 class="font-display font-extrabold text-2xl text-white mt-0.5">Mi Colección</h2>
+                <p class="text-xs text-slate-300 mt-1">
+                  Tienes <strong class="text-white">${selectedVideos.length}</strong> ${selectedVideos.length === 1 ? "título seleccionado" : "títulos seleccionados"} con su ficha técnica completa lista para exportar.
+                </p>
+              </div>
+              ${selectedVideos.length > 0 ? `
+                <button onclick="clearCollection()" class="px-3 py-1.5 rounded-xl bg-white/5 text-xs font-semibold text-red-300 border border-white/10">
+                  Vaciar
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-5">
+              <button
+                onclick="exportCollectionToPDF()"
+                ${selectedVideos.length === 0 ? "disabled" : ""}
+                class="py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95 ${selectedVideos.length > 0 ? "bg-[#E50914] text-white shadow-lg" : "bg-white/5 text-slate-500 cursor-not-allowed"}"
+              >
+                <span>📄</span>
+                <span>Exportar PDF</span>
+              </button>
+
+              <button
+                onclick="exportCollectionToPhotos()"
+                ${selectedVideos.length === 0 ? "disabled" : ""}
+                class="py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95 ${selectedVideos.length > 0 ? "bg-amber-500 text-slate-950 shadow-lg" : "bg-white/5 text-slate-500 cursor-not-allowed"}"
+              >
+                <span>🖼️</span>
+                <span>Exportar Fotos</span>
+              </button>
+            </div>
+          </div>
+
+          ${selectedVideos.length > 0 ? `
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
+              ${selectedVideos.map(v => renderPosterCard(v)).join("")}
+            </div>
+          ` : `
+            <div class="p-10 rounded-3xl bg-[#14141F] border border-white/10 text-center">
+              <div class="text-3xl mb-3">🔖</div>
+              <h3 class="font-display font-bold text-base text-white">Tu colección está vacía</h3>
+              <p class="text-xs text-slate-400 max-w-xs mx-auto mt-1 leading-relaxed">
+                Toca el botón <strong class="text-white">+</strong> en cualquier carátula o entra a su ficha técnica para guardarla aquí y exportarla.
+              </p>
+              <button onclick="switchTab('todos')" class="mt-4 px-5 py-2.5 rounded-xl bg-[#E50914] text-white text-xs font-bold active:scale-95">
+                Explorar Catálogo
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function clearCollection() {
+      state.collectionIds.clear();
+      persistCollectionEverywhere();
+      updateCollectionBadges();
+      renderApp();
+      showToast("Mi Colección vaciada", "amber");
+    }
+
+    function loadImageElement(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function exportCollectionToPDF() {
+      const selectedVideos = state.videos.filter(v => state.collectionIds.has(Number(v.id)));
+      if (!selectedVideos.length) return;
+      try {
+        const blob = await generateSimplePDFBlob(selectedVideos);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "Mi_Coleccion_RHPlay.pdf";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        showToast("¡PDF descargado correctamente!");
+      } catch (err) {
+        alert("No se pudo generar el PDF: " + err.message);
+      }
+    }
+
+    async function exportCollectionToPhotos() {
+      const selectedVideos = state.videos.filter(v => state.collectionIds.has(Number(v.id)));
+      if (!selectedVideos.length) return;
+
+      showToast(`Generando ${selectedVideos.length} ficha(s) en imagen PNG...`, "amber");
+
+      const canvas = document.getElementById("export-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = 1080;
+      canvas.height = 1350;
+
+      function wrapCanvasText(context, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = (text || "").split(/\s+/);
+        let line = "";
+        let linesCount = 0;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + " ";
+          const metrics = context.measureText(testLine);
+          if (metrics.width > maxWidth && n > 0) {
+            context.fillText(line.trim(), x, y);
+            line = words[n] + " ";
+            y += lineHeight;
+            linesCount++;
+            if (linesCount >= maxLines) return y;
+          } else {
+            line = testLine;
+          }
+        }
+        if (linesCount < maxLines && line.trim()) {
+          context.fillText(line.trim(), x, y);
+          y += lineHeight;
+        }
+        return y;
+      }
+
+      for (let i = 0; i < selectedVideos.length; i++) {
+        const v = selectedVideos[i];
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+        grad.addColorStop(0, "#0A0A0F");
+        grad.addColorStop(0.5, "#141422");
+        grad.addColorStop(1, "#1F0A10");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(36, 36, 1008, 1278);
+
+        ctx.fillStyle = "#E50914";
+        ctx.fillRect(68, 68, 130, 44);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 24px sans-serif";
+        ctx.fillText("RHPLAY", 85, 98);
+
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "600 22px sans-serif";
+        ctx.fillText("FICHA TÉCNICA DE CATÁLOGO", 220, 98);
+
+        let img = await loadImageElement(resolvePosterSrc(v));
+        if (!img) {
+          img = await loadImageElement(createFallbackPosterSVG(v.title, v.year, v.category));
+        }
+        if (img) {
+          ctx.drawImage(img, 68, 150, 420, 630);
+        }
+
+        const rx = 525;
+        const rw = 485;
+
+        ctx.fillStyle = "#F59E0B";
+        ctx.font = "700 24px sans-serif";
+        ctx.fillText(`${(v.kind || "PELÍCULA").toUpperCase()} · ${(v.category || "").toUpperCase()}`, rx, 185);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "800 44px sans-serif";
+        let nextY = wrapCanvasText(ctx, v.title, rx, 242, rw, 52, 3);
+
+        if (v.year) {
+          ctx.fillStyle = "#E50914";
+          ctx.font = "800 30px sans-serif";
+          ctx.fillText(`Año: ${v.year}`, rx, nextY + 12);
+          nextY += 54;
+        }
+
+        ctx.fillStyle = "#CBD5E1";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText("GÉNEROS:", rx, nextY + 14);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.font = "400 22px sans-serif";
+        nextY = wrapCanvasText(ctx, v.genres || "—", rx, nextY + 46, rw, 30, 2);
+
+        ctx.fillStyle = "#F59E0B";
+        ctx.font = "700 22px sans-serif";
+        ctx.fillText("ACTORES PRINCIPALES:", rx, nextY + 22);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.font = "400 22px sans-serif";
+        nextY = wrapCanvasText(ctx, v.cast || "No especificado", rx, nextY + 54, rw, 30, 4);
+
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "700 20px sans-serif";
+        ctx.fillText("PRODUCTORA:", rx, nextY + 22);
+        ctx.fillStyle = "#CBD5E1";
+        ctx.font = "400 20px sans-serif";
+        wrapCanvasText(ctx, v.company || "—", rx, nextY + 50, rw, 28, 3);
+
+        ctx.fillStyle = "rgba(255,255,255,0.05)";
+        ctx.fillRect(68, 820, 944, 420);
+
+        ctx.fillStyle = "#E50914";
+        ctx.font = "800 24px sans-serif";
+        ctx.fillText("SINOPSIS", 100, 870);
+
+        ctx.fillStyle = "#F1F5F9";
+        ctx.font = "400 25px sans-serif";
+        wrapCanvasText(ctx, v.synopsis || "Sin sinopsis disponible.", 100, 916, 880, 36, 8);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        const safeName = (v.title || "ficha").replace(/[^a-z0-9áéíóúñ]+/gi, "_");
+        link.download = `RHPlay_${safeName}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        await new Promise(r => setTimeout(r, 350));
+      }
+
+      showToast("¡Fichas en foto descargadas!");
+    }
+
+
+    // =========================================================================
+    // PERSISTENCIA LOCAL EN INDEXEDDB (SE CARGA UNA SOLA VEZ HASTA ACTUALIZAR)
+    // =========================================================================
+    const IDB_NAME = "RHPlayCatalogoDB_v1";
+    const IDB_STORE = "catalog_store";
+
+    function openCatalogDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB no disponible en este navegador"));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error || new Error("Error abriendo IndexedDB"));
+      });
+    }
+
+    async function saveCatalogToIndexedDB(sqliteUint8, posterBlobMap, sourceLabel, configObj) {
+      try {
+        const db = await openCatalogDB();
+        const postersArray = [];
+        for (const [key, blob] of Object.entries(posterBlobMap || {})) {
+          postersArray.push({ key, blob });
+        }
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          store.put({
+            sqliteBytes: sqliteUint8,
+            posters: postersArray,
+            sourceName: sourceLabel,
+            config: configObj || { language: "es-ES" },
+            updatedAt: Date.now()
+          }, "saved_catalog");
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (err) {
+        console.warn("No se pudo guardar en IndexedDB:", err);
+      }
+    }
+
+    async function loadCatalogFromIndexedDB() {
+      try {
+        const db = await openCatalogDB();
+        const record = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get("saved_catalog");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = (e) => reject(e.target.error);
+        });
+        if (!record || !record.sqliteBytes) return false;
+
+        const newPosterMap = {};
+        if (Array.isArray(record.posters)) {
+          for (const item of record.posters) {
+            if (item && item.key && item.blob) {
+              newPosterMap[item.key] = URL.createObjectURL(item.blob);
+            }
+          }
+        }
+        Object.values(state.posterMap).forEach(u => {
+          try { URL.revokeObjectURL(u); } catch (e) {}
+        });
+        state.posterMap = newPosterMap;
+        state.config = record.config || { language: "es-ES" };
+        await parseSqliteBuffer(new Uint8Array(record.sqliteBytes), record.sourceName || "Catálogo Guardado");
+        return true;
+      } catch (err) {
+        console.warn("Error leyendo IndexedDB:", err);
+        return false;
+      }
+    }
+
+    async function clearSavedCatalogIndexedDB() {
+      try {
+        const db = await openCatalogDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.delete("saved_catalog");
+          req.onsuccess = () => resolve();
+          req.onerror = (e) => reject(e.target.error);
+        });
+      } catch (e) {}
+    }
+
+    async function initCatalogApp() {
+      try {
+        await loadCollectionFromAllSources();
+      } catch (e) {
+        console.warn("Aviso cargando colección:", e);
+      }
+      let restored = false;
+      try {
+        restored = await loadCatalogFromIndexedDB();
+      } catch (e) {
+        console.warn("Aviso cargando IndexedDB:", e);
+      }
+      if (!restored) {
+        await loadEmbeddedSample(false);
+      } else {
+        showToast(`Catálogo cargado: ${state.videos.length} títulos`);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", initCatalogApp);
+    } else {
+      initCatalogApp();
+    }
+  </script>
+</body>
+</html>
